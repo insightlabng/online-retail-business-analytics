@@ -1,0 +1,20 @@
+project:
+  name: student_online_retail_analysis
+  version: "1.0.0"
+  methodology: CRISP-DM
+  python_version: "3.11.2"
+
+dataset:
+  name: UCI Online Retail
+  source: https://archive.ics.uci.edu/dataset/352/online+retail
+  filename: Online_Retail.xlsx
+  format: xlsx
+
+paths:
+  raw_data: data/raw
+  interim_data: data/interim
+  processed_data: data/processed
+  documentation: docs
+
+execution:
+  overwrite_outputs: false
