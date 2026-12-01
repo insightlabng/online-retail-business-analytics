@@ -1,5 +1,7 @@
 from pathlib import Path
+from re import T
 import yaml
+from urllib.parse import urlparse
 
 
 def load_config(config_path):
@@ -198,10 +200,187 @@ def validate_config(config):
 
     # Validate Project Methology
     # 1. validate empty string 
-    # Your code here 
+    if config['project']['methodology'] == '':
+        raise ValueError("Project Methodology cannot be empty")
 
     # 2. validate integer 
-    # Your code here 
+    if not isinstance(config['project']['methodology'], str):
+        raise ValueError("Project Methodology must be string.")
 
     # 3. validate whitespace
-    # Your code here 
+    if config['project']['methodology'].isspace():
+        raise ValueError("Project methodology cannot be whitespaces.")
+
+    # validate python version
+    # test must be a string
+    if not isinstance(config['project']['python_version'], str):
+        raise ValueError("Python version must be string")
+
+    # test must be a non-empty string
+    if config['project']['python_version'] == '':
+        raise ValueError("Python version cannot be empty.")
+    
+    # validate leading and trailing whitespace 
+    if config['project']['python_version'].strip() != config['project']['python_version']:
+        raise ValueError("Leading and or trailig whitespace not allowed in python version")
+
+    # test must not contain whitespace
+    if config['project']['python_version'].isspace():
+        raise ValueError("Project python version cannot be whitespace.")   
+
+# validate dataset name
+    # validate dataset name non-string.
+    if not isinstance(config['dataset']['name'], str):
+        raise ValueError("Dataset name must be string.")
+ 
+    # validate dataset name is empty
+    if config['dataset']['name'] == '':
+        raise ValueError("Dataset name cannot be empty.")
+
+
+    # validate dataset name whitespace only.
+    if config['dataset']['name'].isspace():
+        raise ValueError("Leading and or trailing whitespace not allowed in dataset name.")
+
+    # validate leading / trailing whitespace.
+    if config['dataset']['name'].strip() != config['dataset']['name']:
+        raise ValueError("Dataset name must not have leading or trailing whitespace.")
+
+    # dataset source 
+    # dataset source 
+    if config['dataset']['source'] == '':
+        raise ValueError("Dataset source cannot be empty.")
+
+    # dataset source empty 
+    if not isinstance(config['dataset']['source'], str):
+        raise ValueError("Dataset source mu be ineger.")
+
+    # datasett source whitespace
+    if config['dataset']['source'].isspace():
+        raise ValueError("Dataset source cannot be.")
+
+    # dataset source valid url
+    parsed_url = urlparse(config['dataset']['source'])
+
+    if parsed_url.scheme not in ('http', 'https') or not parsed_url.netloc:
+        raise ValueError("Datasett source must be a valid HTTP or HTTPS URL.")
+    
+    # dataset filename 
+    # 1. filename must be a string.
+    if not isinstance(config['dataset']['filename'], str):
+        raise ValueError("Dataset filename must be a string.") 
+
+    # 2. It must not be an empty string.
+    if config['dataset']['filename'] == '':
+        raise ValueError("Dataset filename must not be an empty string.")
+
+    # 3. It must not consist entirely of whitespace.
+    if config['dataset']['filename'].isspace():
+        raise ValueError("Dataset filename must not consist entirely of whitespace.")
+
+    # 4. It must not have leading or trailing whitespace.
+    if config['dataset']['filename'].strip() != config['dataset']['filename']:
+        raise ValueError("Dataset filename must not have leading or trailing space.")
+
+    # Validae dataset format
+    # 1. dataset format must be a string.
+    if not isinstance(config['dataset']['format'], str):
+        raise ValueError("Dataset format must be a string")
+
+    # 2. Dataset format must not be empty 
+    if config['dataset']['format'] == '':
+        raise ValueError("Dataset format must not be empty.")
+
+    # 3. Dataset format must not contain only whitespace.
+    if config['dataset']['format'].isspace():
+        raise ValueError("Dataset format must not be whitespace only.")
+
+    # 4.Dataset format must not have leading or trailing whitespace.
+    if config['dataset']['format'].strip() != config['dataset']['format']:
+        raise ValueError("Dataset format must not contain trailing or leading whitespace.")
+    
+    # validate paths filed raw_data
+    # 1. test paths raw_data must be string.
+    if not isinstance(config['paths']['raw_data'], str):
+        raise ValueError("Paths raw_data must be a string.")
+    
+    # 2. test paths raw_data is non empty string. 
+    if config['paths']['raw_data'] == '':
+        raise ValueError("Paths field, raw_data cannot not be empty.")
+    
+    # 3. test paths raw_data for complete whitespace.
+    if config['paths']['raw_data'].isspace():
+        raise ValueError("Paths field, raw_data cannot be whitespace.")
+    
+    # 4. tests path raw_data for leading or trailing spaces.
+    if config['paths']['raw_data'].strip() != config['paths']['raw_data']:
+        raise ValueError("Paths field raw_data cannot have leading or trailing errors.")
+
+    # Test Paths Interim_data
+    # 1. paths interim_datta non string
+    if not isinstance(config['paths']['interim_data'], str):
+        raise ValueError("Path interim_data must be string.")
+     
+    # 2. paths interim_data emtpy string
+    if config['paths']['interim_data'] == '':
+        raise ValueError("Paths interim_data cannot be empty string.")
+
+    # 3. patths interim_data whitespace only.
+    if config['paths']['interim_data'].isspace():
+        raise ValueError("Paths interim_data cannot be whitespace.")
+
+    # 4 paths interim_data leading or trailing whitespace.
+    if config['paths']['interim_data'].strip() != config['paths']['interim_data']:
+        raise ValueError("Paths interim_data cannot have leading or trailing whitespace.")
+    
+    # Test paths processed_data
+    # 1. Test Paths processed_data non string
+    if not isinstance(config['paths']['processed_data'], str):
+        raise ValueError("Paths processed_data must be string.")
+    
+    # 2. Test paths processed_data empty string
+    if config['paths']['processed_data'] ==  '':
+        raise ValueError("Paths processed_data cannot be empty.")
+
+    # 3. Test paths processed_data whitespace_only
+    if config['paths']['processed_data'].isspace():
+        raise ValueError("Paths processed data cannot be whitespace only.")
+
+    # 4. Test paths processed_data leading or trailing whitespace.
+    if config['paths']['processed_data'].strip() != config['paths']['processed_data']:
+        raise ValueError("Paths processed data cannot have leading or trailing whitespace.")
+    
+    # Test paths documentation
+    # 1. paths documentation non string.
+    if not isinstance(config['paths']['documentation'], str):
+        raise ValueError("Paths documentation must be string.")
+
+    # 2. paths documentation empty string
+    if config['paths']['documentation'] == '':
+        raise ValueError("Paths documentation cannot be empty string.")
+
+    # 3. paths documentation whitespace_only
+    if config['paths']['documentation'].isspace():
+        raise ValueError("Paths documentation cannot be whitespace only.")
+
+    # 4 paths documentation leading or trailing whitespace.
+    if config['paths']['documentation'].strip() != config['paths']['documentation']:
+        raise ValueError("Paths documentation cannot have leading or trailing whitespace.")
+    
+    # Validate  executtion overwrite_outputs
+    # 1.The value must be a Boolean. True or False
+    if type(config['execution']['overwrite_outputs']) is not bool:
+        raise ValueError(
+            "Execution overwriter_outputs must be a Boolean (False or True)."
+        )
+   
+   
+    # 2. execution overwrite_outputs 'False'
+
+    # 3. execution overwrite_outputs is 1
+
+    # 4. executtion overwrite_outputs is 0
+    
+    # 5. execution overwrite_outputs is None.
+    
+    return config

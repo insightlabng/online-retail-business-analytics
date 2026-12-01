@@ -27,6 +27,7 @@ logs/
 
 # Operating system files
 .DS_Store
+<<<<<<< HEAD
 Thumbs.db
 
 # Raw datasets - do not commit downloaded source data
