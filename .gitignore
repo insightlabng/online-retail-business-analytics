@@ -1,6 +1,44 @@
+# Python virtual environments
 .venv/
+venv/
+env/
+
+# Python cache and compiled files
 __pycache__/
 *.py[cod]
+*$py.class
+
+# Environment variables and secrets
 .env
-logs/*.log 
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Vim and editor temporary files
+*.swp
+*.swo
+*~
+
+# Operating system files
 .DS_Store
+Thumbs.db
+
+# Raw datasets - do not commit downloaded source data
+data/raw/*
+!data/raw/.gitkeep
+
+# Generated interim and processed data
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Generated reports and temporary outputs
+*.tmp
+*.bak
