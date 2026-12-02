@@ -63,6 +63,28 @@ The dataset will be acquired from its original source and preserved in its raw f
 
 Its actual structure, coverage, quality characteristics and analytical suitability will be established during the Data Acquisition and Understanding stage. No assumptions about these properties should be treated as verified findings before that assessment.
 
+### 6.1 Dataset Attribution and Licence
+
+The Online Retail dataset is provided through the UCI Machine Learning Repository.
+
+**Dataset citation:**
+
+Chen, D. (2015). *Online Retail* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5BW33
+
+**Dataset licence:** Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+The dataset may be shared and adapted under the terms of this licence, provided appropriate attribution is given.
+
+**Licence information:** https://creativecommons.org/licenses/by/4.0/
+
+**Attribution and redistribution policy:**
+
+- Acknowledge the original dataset creator and UCI Machine Learning Repository in project documentation and reports.
+- Preserve the dataset's source information and provenance records.
+- Do not present the original dataset as an independently created dataset.
+- Clearly identify any modifications, transformations or derived datasets.
+- Do not include the downloaded raw dataset in this GitHub repository. Users should obtain it from the official UCI source.
+
 ## 7. Methodology
 
 The project uses CRISP-DM as its methodological foundation and organises the work into nine operational stages:
@@ -135,39 +157,79 @@ online-retail-business-analytics/
 ├── data/
 │   ├── raw/
 │   ├── interim/
-│   └── processed/
+│   ├── processed/
+│   └── working/
 │
 ├── docs/
+│   ├── 1. Online_Retail_Industrial_Data_Analytics_Workflow.docx
+│   ├── 2. Online_Retail_Stage_and_Subworkflow_Manual.docx
+│   ├── 3. Guided_Project_Charter_Workbook_Online_Retail.docx
+│   └── original_copies/
+│
+├── outputs/
+│   ├── figures/
+│   ├── profiling/
+│   ├── quality_reports/
+│   ├── reports/
+│   └── tables/
+│
+├── registers/
+├── scripts/
 ├── src/
 ├── tests/
-├── requirements.txt
+├── logs/
+│
 ├── .gitignore
+├── Makefile
+├── pytest.ini
+├── requirements.txt
 └── README.md
 ```
 
 ### Directory responsibilities
 
-- **Numbered stage directories:** Store stage-specific notebooks, documentation, registers, findings, visualisations and deliverables.
-- **config/:** Contains project configuration.
-- **data/raw/:** Preserves the original downloaded dataset.
-- **data/interim/:** Holds intermediate data generated during preparation and processing.
-- **data/processed/:** Holds datasets approved for downstream analysis.
-- **docs/:** Stores project-wide reference documentation.
-- **src/:** Contains reusable Python modules and supporting application code.
-- **tests/:** Contains tests for project code and functionality.
+The repository follows a structured, stage-based approach to managing the analytics project.
+
+- **01_Project_Initiation/:** Contains project initiation documentation, approvals, project charter and initiation registers.
+- **02_Business_Understanding/:** Stores business understanding documentation, analytical requirements and related registers.
+- **03_Data_Acquisition_and_Understanding/:** Contains data acquisition records, dataset exploration notebooks, source documentation and data understanding registers.
+- **04_Data_Quality_and_Preparation/:** Stores data quality assessment documentation, preparation notebooks, quality rules, issue records and preparation registers.
+- **05_Exploratory_and_Diagnostic_Analysis/:** Contains exploratory analysis notebooks, analytical findings and visualisations.
+- **06_Advanced_and_Focused_Analysis/:** Stores focused analytical investigations, advanced analysis notebooks, findings and visualisations.
+- **07_Evaluation_and_Validation/:** Contains evaluation documentation, validation notebooks and validation results.
+- **08_Reporting_and_Communication/:** Stores analytical reports, presentations and communication visualisations.
+- **09_Deployment_Handover_and_Closeout/:** Contains deployment documentation, handover materials and project close-out records.
+- **config/:** Holds project configuration files, including `config.yaml`.
+- **data/:** Organises raw, interim, processed and working datasets. Dataset files are excluded from Git by default.
+- **docs/:** Stores project-wide reference documents and original documentation copies.
+- **outputs/:** Holds generated figures, profiling results, quality reports, analytical reports and tables.
+- **registers/:** Contains project-wide registers that support tracking, governance and traceability.
+- **scripts/:** Holds reusable scripts for project automation and execution.
+- **src/:** Contains reusable Python modules and application logic.
+- **tests/:** Contains automated tests for project functionality.
+- **logs/:** Holds execution logs and diagnostic records.
 
 ## 9. Technology and Tools
 
-The project uses the following tools and technologies:
+The project uses the following technologies and tools:
 
-- Python 3.11.2
-- Jupyter Notebook
-- Pandas and NumPy for data manipulation and analysis.
-- Matplotlib and Seaborn for visualisation.
-- Git and GitHub for version control.
-- Additional libraries where justified by project requirements.
+| Technology | Purpose |
+|---|---|
+| Python 3.11.2 | Primary programming language |
+| JupyterLab and Jupyter Notebooks | Interactive analysis and documentation |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical computing |
+| Matplotlib | Data visualisation |
+| Seaborn | Statistical data visualisation |
+| OpenPyXL | Excel workbook handling |
+| PyYAML | Project configuration management |
+| Requests | HTTP requests and data acquisition where required |
+| Pytest | Automated testing |
+| Git and GitHub | Version control and project collaboration |
 
-The definitive dependencies are maintained in `requirements.txt`.
+The definitive package dependencies and tested versions are maintained in `requirements.txt`.
+
+The project uses reusable Python modules, structured configuration and automated tests to support maintainability, reproducibility and software quality.
 
 ## 10. Environment Setup
 
@@ -217,6 +279,30 @@ If `ipykernel` is not installed, install it in the virtual environment:
 ```bash
 pip install ipykernel
 ```
+### 10.7 Run Automated Tests
+
+The project includes automated tests to verify the correctness of its reusable Python modules and configuration functionality.
+
+Run the complete test suite from the project root:
+
+```bash
+make test
+```
+
+Alternatively, run pytest directly:
+
+```bash
+python -m pytest tests/ -v
+```
+
+To check for dependency conflicts, run:
+
+```bash
+python -m pip check
+```
+
+All tests should pass before changes are committed to the repository.
+
 
 ## 11. Dataset Acquisition
 
