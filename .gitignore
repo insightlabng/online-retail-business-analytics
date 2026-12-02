@@ -1,45 +1,103 @@
-# Python virtual environments
+
+# ============================================================
+# PYTHON VIRTUAL ENVIRONMENTS
+# ============================================================
+
 .venv/
 venv/
 env/
 
-# Python cache and compiled files
+
+# ============================================================
+# PYTHON CACHE AND COMPILED FILES
+# ============================================================
+
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Environment variables and secrets
+
+# ============================================================
+# ENVIRONMENT VARIABLES AND SECRETS
+# ============================================================
+
 .env
 .env.*
 !.env.example
 
-# Logs
-logs/
+
+# ============================================================
+# LOGS
+# ============================================================
+
+logs/*
+!logs/.gitkeep
 *.log
 
-# Jupyter Notebook
+
+# ============================================================
+# JUPYTER NOTEBOOK TEMPORARY FILES
+# ============================================================
+
 .ipynb_checkpoints/
 
-# Vim and editor temporary files
+
+# ============================================================
+# EDITOR TEMPORARY FILES
+# ============================================================
+
 *.swp
 *.swo
 *~
+.~lock.*
 
-# Operating system files
+
+# ============================================================
+# OPERATING SYSTEM FILES
+# ============================================================
+
 .DS_Store
-<<<<<<< HEAD
 Thumbs.db
 
-# Raw datasets - do not commit downloaded source data
+
+# ============================================================
+# RAW DATASETS
+# Keep downloaded source datasets out of Git.
+# ============================================================
+
 data/raw/*
 !data/raw/.gitkeep
 
-# Generated interim and processed data
+
+# ============================================================
+# GENERATED INTERIM AND PROCESSED DATA
+# ============================================================
+
 data/interim/*
 !data/interim/.gitkeep
+
 data/processed/*
 !data/processed/.gitkeep
 
-# Generated reports and temporary outputs
+data/working/*
+!data/working/.gitkeep
+
+
+# ============================================================
+# GENERATED OUTPUTS
+# ============================================================
+
+outputs/*
+!outputs/.gitkeep
+
 *.tmp
 *.bak
+
+
+# ============================================================
+# PYTEST AND DEVELOPMENT CACHE
+# ============================================================
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
