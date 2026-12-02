@@ -982,3 +982,15 @@ def test_validate_config_execution_overwrites_float():
     data['execution']['overwrite_outputs'] = 1.5
     with pytest.raises(ValueError):
         validate_config(data)
+
+"""
+Step 4: Add automated tests
+We will eventually add tests covering:
+Test	                        Expected behaviour
+Default configuration	        Loads config/config.yaml
+Alternative configuration	    Loads the supplied path
+Missing configuration	        Raises FileNotFoundError
+Directory instead of file	    Raises IsADirectoryError
+Invalid configuration	        Raises ValueError
+Invalid path argument	        Raises TypeError
+"""

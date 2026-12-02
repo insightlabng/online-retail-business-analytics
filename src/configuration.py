@@ -1,5 +1,4 @@
 from pathlib import Path
-from re import T
 import yaml
 from urllib.parse import urlparse
 
@@ -384,3 +383,52 @@ def validate_config(config):
     # 5. execution overwrite_outputs is None.
     
     return config
+
+def load_project_config(config_path = None):
+    """
+    Loads and validates configuration, then return the validated configuration.
+
+    Parameters
+    ---------
+    config_path: str or pathlib.Path, optional 
+        Path to an alternative YAML configuration file.
+        If ommitted, the default configg/config.yaml is used.
+        Default: None 
+
+    Returns
+    -------
+    dict:
+        A validated project configuration dictionary.
+
+    Raises
+    ------
+    FileNotFoundError
+        If the configuration file does not exist.
+
+    IsADirectoryError
+        If the supplied path points to a directory.
+
+    TypeError
+        If config_path is neither a string nor a Path object.
+
+    ValueError
+        If the configuration contains invalid values.
+
+    yaml.YAMLError
+        If the YAML file contains invalid syntax.
+    """
+    # Determine the default configuration location.
+    # __file__ refers to this configuration.py file.
+    # Its parent is src/, and the next parentis the project root.
+    project_root = Path(__file__).resolve().parent.parent
+
+    # use the default configuration file when no alternative is supplied.
+    if config_path is None:
+        config_path = project_root / "config" / "config.yaml"
+
+    # Load the YAML configuration
+    config = load_config(config_path)
+    validated_config = validate_config(config)
+    
+    return validated_config
+
