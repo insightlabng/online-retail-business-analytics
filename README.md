@@ -380,6 +380,80 @@ The repository structure and project configuration are being established. Subseq
 **Project version:** 1.0.0  
 **Python version:** 3.11.2
 
+## 17. Git Workflow and Commit Message Convention
+
+### 17.1 Branching Strategy
+
+The project uses a structured Git branching strategy to support controlled development, integration, testing, and release management.
+
+| Branch | Purpose |
+|---|---|
+| `main` | Stable, reviewed, portfolio-ready project version |
+| `develop` | Integration branch for ongoing development |
+| `feature/*` | Development of new features and analytical capabilities |
+| `fix/*` | Correction of identified errors and defects |
+
+Feature and fix branches should be created from `develop`. Completed changes are submitted through pull requests targeting `develop`.
+
+Once the integrated project has been reviewed and tested, `develop` is merged into `main` through a pull request.
+
+The `main` and `develop` branches are protected by GitHub branch protection rules. Pull requests and successful automated test checks are required before merging.
+
+### 17.2 Commit Message Standard
+
+This project follows the **Conventional Commits** specification to maintain a consistent, readable, and traceable project history.
+
+Commit messages should follow this format:
+
+`<type>(optional-scope): <description>`
+
+The description should be concise, written in the imperative mood, and clearly communicate the change introduced.
+
+### 17.3 Accepted Commit Types
+
+| Type | Purpose | Example |
+|---|---|---|
+| `feat` | Introduces a new feature or capability | `feat: add customer segmentation analysis` |
+| `fix` | Corrects an error or defect | `fix: handle missing customer identifiers` |
+| `docs` | Adds or updates documentation | `docs: update project methodology` |
+| `test` | Adds or modifies automated tests | `test: add data validation tests` |
+| `refactor` | Improves code structure without changing intended behaviour | `refactor: simplify data cleaning functions` |
+| `chore` | Routine maintenance and configuration | `chore: update project dependencies` |
+| `ci` | Changes continuous integration workflows | `ci: configure automated test workflow` |
+| `perf` | Improves performance | `perf: optimise data transformation` |
+| `style` | Makes formatting changes without changing functionality | `style: standardise Python formatting` |
+| `build` | Changes build or dependency configuration | `build: update package configuration` |
+
+### 17.4 Commit Message Examples
+
+Good commit messages:
+
+- `feat: implement transactional data cleaning`
+- `feat(eda): analyse monthly revenue trends`
+- `fix: correct date parsing for invoice records`
+- `docs: document data quality assessment rules`
+- `test: add tests for configuration validation`
+- `ci: extend automated testing to feature branches`
+
+Avoid vague messages such as:
+
+- `updates`
+- `changes`
+- `final work`
+- `fixed things`
+- `new files`
+
+### 17.5 Commit and Pull Request Guidelines
+
+1. Work on the appropriate feature or fix branch.
+2. Make small, logically related commits.
+3. Use descriptive Conventional Commit messages.
+4. Run relevant tests before submitting a pull request.
+5. Provide a clear explanation of the changes in the pull request.
+6. Merge completed feature branches into `develop` after the required checks pass.
+7. Merge reviewed and tested releases from `develop` into `main` through pull requests.
+
+This workflow supports traceability, reproducibility, collaboration, and controlled project development.
 ---
 
 *This repository is maintained as a reproducible, documentation-driven data analytics project.*
