@@ -1,0 +1,6 @@
+
+blank_issues_enabled: false
+contact_links:
+  - name: Project Documentation
+    url: https://github.com/insightlabng/online-retail-business-analytics#readme
+    about: Read the project documentation before submitting an issue.

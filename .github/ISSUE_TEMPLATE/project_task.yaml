@@ -1,0 +1,109 @@
+
+name: Project Task
+description: Track an analytical, documentation, research, or development task.
+title: "[TASK] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to define and track a project task.
+        Describe the expected deliverable and how completion will be verified.
+
+  - type: textarea
+    id: task_description
+    attributes:
+      label: Task Description
+      description: What needs to be done?
+      placeholder: Clearly describe the task.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: task_category
+    attributes:
+      label: Task Category
+      options:
+        - Business Understanding
+        - Data Understanding
+        - Data Acquisition
+        - Data Preparation
+        - Data Quality Assessment
+        - Exploratory Data Analysis
+        - Statistical Analysis
+        - Modelling or Analysis
+        - Evaluation
+        - Deployment and Reporting
+        - Documentation
+        - Testing and Quality Assurance
+        - Software Engineering
+        - Project Governance
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Expected Deliverables
+      description: Identify the tangible outputs expected from this task.
+      placeholder: |
+        - Notebook, script, report, or document
+        - Supporting tests or validation evidence
+        - Relevant documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Define the conditions that must be satisfied before this task is considered complete.
+      placeholder: |
+        - [ ] Required output has been produced.
+        - [ ] Results have been validated.
+        - [ ] Relevant tests pass.
+        - [ ] Documentation has been updated.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: dependency
+    attributes:
+      label: Dependencies
+      description: Does this task depend on another task?
+      options:
+        - No known dependency
+        - Depends on another open issue
+        - Depends on data availability
+        - Depends on approval or review
+        - Depends on completion of an earlier CRISP-DM phase
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Related Issues and References
+      description: Link related issues, project documents, notebooks, or external references.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional Context
+      description: Include any other information needed to complete the task.
+    validations:
+      required: false
