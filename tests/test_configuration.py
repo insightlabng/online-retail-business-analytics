@@ -18,7 +18,7 @@ def test_load_config_valid_file():
     """
     data = load_config("config/config.yaml")
     assert isinstance(data, dict)
-    assert data['project']['name'] == "student_online_retail_analysis"
+    assert data['project']['name'] == "online_retail_business_performance_and_customer_analytics"
     assert data['dataset']['name'] == "UCI Online Retail"
     assert data['dataset']['filename'] == "Online_Retail.xlsx"
 
@@ -99,7 +99,7 @@ def test_load_config_valid_path_object():
     file_path = Path(config_path)
     data  =  load_config(file_path)
     assert isinstance(data, dict)
-    assert data['project']['name'] == "student_online_retail_analysis"
+    assert data['project']['name'] == "online_retail_business_performance_and_customer_analytics"
     assert data['dataset']['name'] == "UCI Online Retail"
     assert data['dataset']['filename'] == "Online_Retail.xlsx"
 
@@ -167,7 +167,7 @@ def test_validate_config_invalid_section_type():
         instead of a dictionary.
     """
     misconfigured_required_section = {
-        'project':'student_online_retail_analysis',
+        'project':'online_retail_business_performance_and_customer_analytics',
         'dataset':{},
         'paths':{},
         'execution':{}
