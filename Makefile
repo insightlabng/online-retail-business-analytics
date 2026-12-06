@@ -16,7 +16,7 @@ PYTEST = $(PYTHON) -m pytest
 # This prevents conflicts with file haaving the same names.
 # ===========================================================
 
-PHONY: help test test-config
+PHONY: help test test-config check
 
 # ===========================================================
 # HELP
@@ -24,11 +24,11 @@ PHONY: help test test-config
 # Add new targets to this list as  the project grows
 # ===========================================================
 help:
-	@echo "Available project commands:"
-	@echo " make help 			- Display available commands."
-	@echo " make test 			- Run all project tests"
+	@echo " Available project commands:"
+	@echo " make help           - Display available commands."
+	@echo " make test           - Run all project tests."
 	@echo " make test-config 	- Run configuration tests only."
-
+	@echo " make check  		- Run pip check."
 
 # ===============================================================
 # TESTING
@@ -43,6 +43,8 @@ test:
 test-config:
 	$(PYTEST) tests/test_configuration.py -v 
 
+check:
+	$(PYTHON) -m pip check
 # ==============================================================
 # FUTURE COMMANDS
 # ==============================================================

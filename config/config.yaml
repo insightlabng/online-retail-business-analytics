@@ -1,5 +1,5 @@
 project:
-  name: student_online_retail_analysis
+  name: online_retail_business_performance_and_customer_analytics
   version: "1.0.0"
   methodology: CRISP-DM
   python_version: "3.11.2"
@@ -17,4 +17,4 @@ paths:
   documentation: docs
 
 execution:
-  overwrite_outputs: False
+  overwrite_outputs: false
