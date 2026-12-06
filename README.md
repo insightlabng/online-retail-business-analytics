@@ -105,13 +105,33 @@ Each stage has defined activities, documentation requirements, registers and rev
 
 Progression between stages is subject to appropriate reviews and acceptance of required outputs. The project also maintains traceability between business questions, data preparation decisions, analytical procedures, findings and recommendations.
 
+CRISP-DM defines six canonical phases: Business Understanding, Data Understanding, Data Preparation, Modelling, Evaluation and Deployment. The nine stages presented in this project are an operational decomposition designed to provide more detailed project management, documentation, governance and review checkpoints. They do not represent nine additional canonical CRISP-DM phases.
+
 ## 8. Repository Structure
 
 ```text
 online-retail-business-analytics/
 │
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   ├── feature_request.yaml
+│   │   ├── bug_report.yaml
+│   │   ├── project_task.yaml
+│   │   └── config.yaml
+│   │
+│   ├── workflows/
+│   │   └── tests.yaml
+│   │
+│   ├── CODEOWNERS
+│   └── pull_request_template.md
+│
 ├── 01_Project_Initiation/
 │   ├── documentation/
+│   │   ├── Project_Charter_v1.0.docx
+│   │   ├── Stakeholder_Register_and_RACI_v1.0.docx
+│   │   ├── Scope_Statement_and_Deliverable_Register_v1.0.docx
+│   │   └── One_Week_Project_Plan_and_Milestone_Tracker_v1.0.docx
+│   │
 │   └── registers/
 │
 ├── 02_Business_Understanding/
@@ -164,7 +184,10 @@ online-retail-business-analytics/
 │   ├── 1. Online_Retail_Industrial_Data_Analytics_Workflow.docx
 │   ├── 2. Online_Retail_Stage_and_Subworkflow_Manual.docx
 │   ├── 3. Guided_Project_Charter_Workbook_Online_Retail.docx
+│   │
 │   └── original_copies/
+│
+├── logs/
 │
 ├── outputs/
 │   ├── figures/
@@ -174,16 +197,23 @@ online-retail-business-analytics/
 │   └── tables/
 │
 ├── registers/
+│
 ├── scripts/
+│
 ├── src/
+│   ├── __init__.py
+│   └── configuration.py
+│
 ├── tests/
-├── logs/
+│   └── test_configuration.py
 │
 ├── .gitignore
+├── CONTRIBUTING.md
+├── LICENSE
 ├── Makefile
 ├── pytest.ini
-├── requirements.txt
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
 ### Directory responsibilities
@@ -199,9 +229,10 @@ The repository follows a structured, stage-based approach to managing the analyt
 - **07_Evaluation_and_Validation/:** Contains evaluation documentation, validation notebooks and validation results.
 - **08_Reporting_and_Communication/:** Stores analytical reports, presentations and communication visualisations.
 - **09_Deployment_Handover_and_Closeout/:** Contains deployment documentation, handover materials and project close-out records.
+- **.github/:** Contains GitHub Actions workflows, issue templates, pull request templates and repository ownership rules.
 - **config/:** Holds project configuration files, including `config.yaml`.
 - **data/:** Organises raw, interim, processed and working datasets. Dataset files are excluded from Git by default.
-- **docs/:** Stores project-wide reference documents and original documentation copies.
+- **docs/:** Stores project-wide reference manuals, workflow documents, guided workbooks and original documentation copies.
 - **outputs/:** Holds generated figures, profiling results, quality reports, analytical reports and tables.
 - **registers/:** Contains project-wide registers that support tracking, governance and traceability.
 - **scripts/:** Holds reusable scripts for project automation and execution.
@@ -236,7 +267,7 @@ The project uses reusable Python modules, structured configuration and automated
 ### 10.1 Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/insightlabng/online-retail-business-analytics.git
 cd online-retail-business-analytics
 ```
 
@@ -288,21 +319,28 @@ Run the complete test suite from the project root:
 ```bash
 make test
 ```
-
 Alternatively, run pytest directly:
 
 ```bash
 python -m pytest tests/ -v
 ```
 
-To check for dependency conflicts, run:
+All tests should pass before changes are committed to the repository.
+
+### 10.8 Check Dependency Consistency
+
+The project provides two ways to check for broken or incompatible installed dependencies.
+
+Using the Makefile:
+
+```bash
+make check
+```
+Alternatively, run pip directly:
 
 ```bash
 python -m pip check
 ```
-
-All tests should pass before changes are committed to the repository.
-
 
 ## 11. Dataset Acquisition
 
@@ -366,19 +404,55 @@ For example:
 
 All findings and recommendations must be supported by evidence and clearly state relevant limitations.
 
+
 ## 15. Project Status
 
-**Current phase:** Project setup and initiation.
+**Current stage:** Stage 1 – Project Initiation and Governance.
 
-The repository structure and project configuration are being established. Subsequent stages will be completed through the documented workflow and subject to review checkpoints.
+**Current sub-workflow:** Sub-workflow 1.5 – Workspace and Repository Setup.
+
+The project has established its repository structure, development environment, configuration management, automated testing and GitHub collaboration workflow.
+
+The following Stage 1 governance documents have been reviewed and approved:
+
+- Project Charter
+- Stakeholder Register and RACI
+- Scope Statement and Deliverable Register
+- One-Week Project Plan and Milestone Tracker
+
+Workspace and repository verification is nearing completion. The remaining Stage 1 activities, including risk, assumption and decision control, will be completed before the project proceeds to Business Understanding.
+
+Project progression remains subject to the documented review and approval checkpoints.
 
 ## 16. Project Governance
 
-**Project:** Online Retail Business Performance and Customer Analytics  
-**Analyst:** Njoku Okechukwu – Data Analyst  
-**Methodology:** CRISP-DM  
-**Project version:** 1.0.0  
-**Python version:** 3.11.2
+### 16.1 Project Identification
+
+- **Project:** Online Retail Business Performance and Customer Analytics
+- **Project ID:** OR-BPCA-001 (provisional; subject to confirmation in the project register)
+- **Project Owner:** Njoku Okechukwu
+- **Approval Authority:** Njoku Okechukwu
+- **Analyst:** Njoku Okechukwu – Data Analyst
+- **Methodology:** CRISP-DM
+- **Project Version:** 1.0.0
+- **Python Version:** 3.11.2
+
+### 16.2 Governance and Responsibilities
+
+The project operates under a documented governance structure designed to maintain accountability, traceability, quality assurance and controlled progression between project stages.
+
+- **Project Owner:** Provides overall project direction, ensures alignment with the approved project objectives and oversees project execution.
+- **Approval Authority:** Reviews and approves formal project deliverables and stage-gate progression.
+- **Analyst:** Executes the analytical activities, maintains project documentation, records decisions and assumptions, and ensures that analytical outputs are reproducible.
+- **Human Technical Reviewer:** Provides independent technical review of relevant project deliverables and analytical outputs. The appointment of the reviewer is pending.
+
+### 16.3 Review and Approval
+
+Project deliverables are subject to the review and approval requirements defined in the project governance documentation.
+
+Formal approval authority rests with the designated Approval Authority. Technical review and project approval are distinct responsibilities.
+
+The project owner and analyst do not treat automated tests or AI-assisted feedback as substitutes for independent human technical review where such review is required.
 
 ## 17. Git Workflow and Commit Message Convention
 
