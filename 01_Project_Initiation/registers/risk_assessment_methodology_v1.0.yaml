@@ -1,0 +1,66 @@
+document:
+  id: OR-BPCA-RSK-MTH-001
+  title: Risk Assessment Methodology
+  project: Online Retail Business Performance and Customer Analytics
+  version: "1.0"
+  status: approved
+  approval_date: "2026-12-06"
+  approval_authority: Njoku Okechukwu
+
+scoring:
+  formula: likelihood * impact
+  minimum_score: 1
+  maximum_score: 25
+  likelihood:
+    1: {label: Rare, definition: "Unlikely to occur."}
+    2: {label: Unlikely, definition: "Could occur, but is not expected."}
+    3: {label: Possible, definition: "May occur under normal circumstances."}
+    4: {label: Likely, definition: "Expected to occur in some circumstances."}
+    5: {label: Almost Certain, definition: "Expected to occur frequently or imminently."}
+  impact:
+    1: {label: Insignificant, definition: "Negligible effect on project delivery."}
+    2: {label: Minor, definition: "Small disruption, easily corrected."}
+    3: {label: Moderate, definition: "Noticeable effect requiring corrective action."}
+    4: {label: Major, definition: "Significant effect on project objectives or deliverables."}
+    5: {label: Severe, definition: "Could prevent achievement of major project objectives."}
+  classification:
+    - {minimum: 1, maximum: 4, label: Low, response: "Monitor the risk and retain the assessment rationale."}
+    - {minimum: 5, maximum: 9, label: Moderate, response: "Plan appropriate mitigation and monitor progress."}
+    - {minimum: 10, maximum: 16, label: High, response: "Prioritise mitigation and monitor closely."}
+    - {minimum: 17, maximum: 25, label: Critical, response: "Escalate for immediate management attention and response."}
+
+assessment:
+  distinguish_inherent_and_residual: true
+  residual_rating_requires_implemented_controls: true
+  require_rating_rationale: true
+  review_at_stage_gates: true
+  date_format: "YYYY-MM-DD"
+  risk_id_pattern: "RSK-###"
+
+minimum_register_fields:
+  - risk_id
+  - date_raised
+  - category
+  - risk_statement
+  - evidence_and_rationale
+  - inherent_likelihood
+  - inherent_impact
+  - inherent_score
+  - inherent_level
+  - treatment_approach
+  - treatment_actions
+  - risk_owner
+  - target_date
+  - status
+  - residual_likelihood
+  - residual_impact
+  - residual_score
+  - residual_level
+  - review_date
+  - review_history
+
+roles:
+  project_owner_approval_authority: Njoku Okechukwu
+  analyst: "Maintains the register, applies scoring, records evidence and validates entries."
+  risk_owner: "Monitors assigned risks and coordinates treatment actions."
+  human_technical_reviewer: "Appointment pending."
