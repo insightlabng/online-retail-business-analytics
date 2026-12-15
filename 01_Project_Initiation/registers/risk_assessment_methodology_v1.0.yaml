@@ -63,4 +63,4 @@ roles:
   project_owner_approval_authority: Njoku Okechukwu
   analyst: "Maintains the register, applies scoring, records evidence and validates entries."
   risk_owner: "Monitors assigned risks and coordinates treatment actions."
-  human_technical_reviewer: "Appointment pending."
+  technical_reviewer: "Onyechere Ifeanyichukwu"

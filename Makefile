@@ -16,8 +16,7 @@ PYTEST = $(PYTHON) -m pytest
 # This prevents conflicts with file haaving the same names.
 # ===========================================================
 
-PHONY: help test test-config check
-
+.PHONY: help test test-config test-registers validate-registers check
 # ===========================================================
 # HELP
 # Display available Makefile commands.
@@ -29,6 +28,8 @@ help:
 	@echo " make test           - Run all project tests."
 	@echo " make test-config 	- Run configuration tests only."
 	@echo " make check  		- Run pip check."
+	@echo " make test-registers   - Run governance register validation tests."
+	@echo " make validate-registers - Validate all governance registers."
 
 # ===============================================================
 # TESTING
@@ -42,6 +43,17 @@ test:
 # Useful when modifying scr/configuration.py
 test-config:
 	$(PYTEST) tests/test_configuration.py -v 
+
+# Run only the governance register validation tests.
+# Useful when modifying src/register_validation.py.
+test-registers:
+	$(PYTEST) tests/test_register_validation.py -v
+
+# Validate all project governance registers.
+# Reports PASS, WARNING and ERROR findings.
+validate-registers:
+	$(PYTHON) scripts/validate_registers.py
+
 
 check:
 	$(PYTHON) -m pip check

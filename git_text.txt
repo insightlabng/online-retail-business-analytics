@@ -1,0 +1,639 @@
+
+=====================================================================================
+DOCUMENT: Assumption_Register_Operating_Procedure_v1.1.docx
+=====================================================================================
+
+--- HEADINGS AND DOCUMENT CONTROL ---
+Document control note. This procedure formalises the assumption-management arrangements agreed for this project. It remains a draft until reviewed and approved by the Project Owner.
+1. Purpose
+2. Scope
+This procedure applies to assumptions that may affect project initiation, business understanding, data acquisition, data quality and preparation, analysis, evaluation, reporting, deployment, handover, or closeout. It governs the Assumption Register and separate Assumption Review Log. It does not replace the Risk Register, Decision Log, project change control, or formal project approval arrangements.
+3. Roles and Responsibilities
+4. Assumption Identification
+5. Assumption Register Structure
+6. Verification and Management Status
+6.1 Verification status
+6.2 Management status
+7. Verification Process
+8. Review and Change Control
+Routine verification updates may be made by the Analyst. Material changes require Project Owner approval. Material changes include invalidation and any change that could affect approved scope, deliverables, schedule, resources, stakeholder commitments, or risk exposure.
+9. Assumption Review Log
+approved_by — Project Owner where approval was required; otherwise state not required.
+10. Relationship with Risk Management
+11. Record Retention, Version Control and Reproducibility
+Use Git version control. Changes to controlled records must follow the repository contribution and pull-request process.
+12. Stage-Gate and Escalation Requirements
+13. Procedure Review
+Review this procedure when the governance approach changes, the register schema is formally revised, or project experience identifies a need for improvement. Revisions must be version-controlled and approved by the Project Owner.
+Appendix A — Operating Rules at a Glance
+Approval recorded: The Project Owner approved this procedure on 2026-12-07.
+Approval
+
+--- TABLE ---
+Document ID | OR-BPCA-SOP-ASM-001
+Version | 1.1
+Approval Authority | Project Owner / Approval Authority
+Document Status | Approved
+Approval Date | 2026-12-07
+
+--- TABLE ---
+Role | Responsibilities | Authority
+Project Owner / Approval Authority | Provides direction; confirms assumptions where appropriate; reviews material changes; approves material status changes and related project changes. | Approves material status changes and impacts on scope, schedule, deliverables, resources, or risk exposure.
+Analyst | Identifies and records assumptions; investigates and verifies routine assumptions; records evidence and findings; maintains the register and review log; escalates material changes. | May independently verify routine assumptions and update verification status. Material changes are escalated to the Project Owner.
+Technical Reviewer | When appointed, provides independent technical review within the agreed remit and records observations. | No approval authority is implied until formally assigned.
+
+--- TABLE ---
+Field | Requirement
+assumption_id | Unique identifier using ASM-###.
+date_raised | Date first recorded, in YYYY-MM-DD format.
+assumption_statement | Clear, specific, testable statement.
+basis_and_rationale | Why the assumption is being made and how it supports the work.
+evidence | Available evidence, source, or explicit note that evidence is pending.
+verification_method | How the assumption will be checked.
+verification_status | Current evidence/verification position.
+owner | Person responsible for monitoring or verifying it.
+status | Current management status.
+consequence_if_false | Likely project consequence if the assumption proves false.
+related_risk_ids | Relevant Risk Register IDs, where a genuine relationship exists; otherwise blank.
+
+--- TABLE ---
+Prepared by | Analyst
+Reviewed by | Onyechere Ifeanychukwu
+Approved by | Njoku Okechukwu — Project Owner / Approval Authority
+
+=====================================================================================
+DOCUMENT: Decision_Log_Operating_Procedure_v1.0.docx
+=====================================================================================
+
+--- HEADINGS AND DOCUMENT CONTROL ---
+1. Purpose
+2. Scope
+3. Governing principles
+Use the machine-readable CSV as the controlled register and Git version control as the change history.
+4. Roles and responsibilities
+5. Decisions that must be recorded
+6. Approval and decision authority
+The person with authority to make a decision is identified in the decision record. Recording a decision does not itself constitute approval.
+Where approval is required, the entry remains Proposed or Pending Approval until approval is documented. The approver and approval evidence must be recorded. Do not infer approval from silence, implementation activity or inclusion in a draft document.
+7. Decision Log fields
+8. Controlled decision statuses
+9. Procedure for creating and updating an entry
+Establish authority: Identify who may make the decision and whether Project Owner approval or technical review is required.
+Save and version: Save the CSV using the agreed schema, validate it, and commit changes through the repository's feature-branch and pull-request workflow.
+10. Changes, supersession and decision history
+Do not delete an approved decision merely because it later becomes unsuitable. When a decision is changed, first create a new decision record with a new DEC identifier. After the replacement is approved, change the earlier record's status to Superseded and reference the replacement decision in the evidence_reference or decision statement. Record the reason and approval evidence for the change. Rejected and withdrawn proposals should also remain in the register.
+The Git commit and pull-request history provides the technical change history of the CSV. Any substantive review or status change should also be explained in the commit or associated review record. A separate decision review log may be introduced if the volume or audit requirements make a dedicated event history necessary; it is not required for the initial register version.
+11. Validation and quality control
+An approval-required decision must not be marked Approved without an identifiable approver and supporting approval evidence.
+12. Review frequency and retention
+The Analyst reviews the Decision Log when a material decision is made, at relevant stage gates, and during project closeout. The Project Owner reviews decisions requiring approval and may request a review of the complete register. Retain the register and its repository history as project records in accordance with the project's document-retention arrangements.
+13. Approval and effective date
+This document was reviewed and approved by the Project Owner on 2026-12-07. It is effective from 2026-12-07 and governs the maintenance of the project Decision Log.
+Appendix A. Initial register conventions
+The initial Decision Log is maintained as decision_log.csv. Decision IDs are sequential and must never be reused. Multiple related risk or assumption IDs are separated by semicolons. The CSV is the machine-readable source of truth; this procedure defines how it is maintained. The initial five entries supplied with the register must be reviewed against the underlying approval evidence before this procedure and register are treated as approved project records.
+
+--- TABLE ---
+Document ID | OR-BPCA-DEC-SOP-001
+Version | 1.0
+Document status | Approved
+Prepared by | Project Analyst
+Project Owner / Approval Authority | Njoku Okechukwu
+Date prepared | 2026-12-07
+Effective date | 2026-12-07
+
+--- TABLE ---
+Role | Responsibility
+Project Owner / Approval Authority — Njoku Okechukwu | Makes or approves decisions reserved to the Project Owner, including decisions that affect approved objectives, scope, deliverables, schedule baseline, resources, governance or acceptance criteria.
+Project Analyst — Njoku Okechukwu | Identifies decisions requiring a record; prepares entries; records rationale, alternatives and evidence; maintains links to risks and assumptions; checks completeness; and submits matters requiring approval.
+Technical Reviewer | Appointment pending. When appointed, independently reviews technical decisions or decision records assigned to the reviewer. The reviewer does not replace the Project Owner's approval authority.
+
+--- TABLE ---
+Authority category | Rule
+Project Owner approval required | Any decision that changes or may change approved objectives, scope, deliverables, success or acceptance criteria, schedule baseline, material resource commitments, governance arrangements, or an approved project methodology.
+Analyst may decide and record | Routine analytical and implementation choices within the approved charter, scope, methodology and delegated responsibilities, provided they do not create a material change to an approved baseline.
+Technical review | Technical review may be required for decisions with material technical implications. A technical review is distinct from Project Owner approval. The Technical Reviewer appointment is currently pending.
+
+--- TABLE ---
+Field | Requirement
+decision_id | Unique identifier in the form DEC-001, DEC-002 and so on.
+date_recorded | Date the entry was added to the register, in YYYY-MM-DD format.
+decision_date | Date the decision was actually made. Leave blank if not established; do not estimate.
+decision_title | Short, descriptive title.
+decision_statement | Clear statement of what was decided, using unambiguous wording.
+context_and_rationale | Reason for the decision and the relevant context.
+alternatives_considered | Material alternatives considered, or a clear statement if none were documented.
+decision_maker | Person or role that made the decision.
+approved_by | Approver, where approval is required; otherwise leave blank or use the controlled convention adopted for the register.
+status | Current decision status, using the controlled values in Section 8.
+impact | Effect on project objectives, scope, schedule, resources, methods, deliverables or controls.
+related_risk_ids | Related risk IDs, separated by semicolons where multiple.
+related_assumption_ids | Related assumption IDs, separated by semicolons where multiple.
+evidence_reference | Reference to the approval, meeting record, project document, test or other supporting evidence.
+
+--- TABLE ---
+Status | Definition
+Proposed | A decision has been raised but has not yet been made.
+Pending Approval | A decision has been made or recommended but requires formal approval before it takes effect.
+Approved | The authorised decision-maker or approver has approved the decision.
+Rejected | The proposal was considered and rejected by the authorised decision-maker.
+Superseded | A later approved decision replaces this decision. Retain the old record and link or reference the replacement.
+Withdrawn | The proposal was withdrawn before approval or implementation.
+
+--- TABLE ---
+Approval authority | Njoku Okechukwu
+Approval decision | Approved
+Approval date | 2026-12-07
+
+=====================================================================================
+DOCUMENT: Decision_Log_Operating_Procedure_v1.1.docx
+=====================================================================================
+
+--- HEADINGS AND DOCUMENT CONTROL ---
+1. Purpose
+2. Scope
+3. Governing principles
+Use the machine-readable CSV as the controlled register and Git version control as the change history.
+4. Roles and responsibilities
+5. Decisions that must be recorded
+6. Approval and decision authority
+The person with authority to make a decision is identified in the decision record. Recording a decision does not itself constitute approval.
+Where approval is required, the entry remains Proposed or Pending Approval until approval is documented. The approver and approval evidence must be recorded. Do not infer approval from silence, implementation activity or inclusion in a draft document.
+7. Decision Log fields
+8. Controlled decision statuses
+9. Controlled implementation statuses
+10. Procedure for creating and updating an entry
+Establish authority: Identify who may make the decision and whether Project Owner approval or technical review is required.
+Create the record: Assign the next sequential DEC identifier and complete all applicable fields. Use ISO 8601 dates (YYYY-MM-DD). For an approved decision, assign an implementation_status that reflects the actual state of implementation; do not infer completion from approval.
+Save and version: Save the CSV using the agreed schema, validate it, and commit changes through the repository's feature-branch and pull-request workflow.
+11. Changes, supersession and decision history
+Do not delete an approved decision merely because it later becomes unsuitable. When a decision is changed, first create a new decision record with a new DEC identifier. After the replacement is approved, change the earlier record's status to Superseded and reference the replacement decision in the evidence_reference or decision statement. Record the reason and approval evidence for the change. Rejected and withdrawn proposals should also remain in the register.
+The Git commit and pull-request history provides the technical change history of the CSV. Any substantive review or status change should also be explained in the commit or associated review record. A separate decision review log may be introduced if the volume or audit requirements make a dedicated event history necessary; it is not required for the initial register version.
+12. Validation and quality control
+An approval-required decision must not be marked Approved without an identifiable approver and supporting approval evidence. An implementation_status of Implemented must also have identifiable implementation evidence.
+13. Review frequency and retention
+The Analyst reviews the Decision Log when a material decision is made, at relevant stage gates, and during project closeout. The Project Owner reviews decisions requiring approval and may request a review of the complete register. Retain the register and its repository history as project records in accordance with the project's document-retention arrangements.
+14. Approval and effective date
+Version 1.1 was reviewed and approved by the Project Owner on 2026-12-07 and is effective from that date. This approval applies to version 1.1; the earlier approval of version 1.0 remains part of the document history.
+Appendix A. Initial register conventions
+The initial Decision Log is maintained as decision_log.csv. Decision IDs are sequential and must never be reused. Multiple related risk or assumption IDs are separated by semicolons. The CSV is the machine-readable source of truth; this procedure defines how it is maintained. The initial five entries supplied with the register must be reviewed against the underlying approval evidence before this procedure and register are treated as approved project records. The implementation_status field is separate from decision approval status: approval records the authority's decision, while implementation_status records whether and how the decision has been put into effect.
+
+--- TABLE ---
+Document ID | OR-BPCA-DEC-SOP-001
+Version | 1.1
+Document status | Approved
+Prepared by | Project Analyst
+Project Owner / Approval Authority | Njoku Okechukwu
+Date prepared | 2026-12-07
+Effective date | 2026-12-07
+
+--- TABLE ---
+Role | Responsibility
+Project Owner / Approval Authority — Njoku Okechukwu | Makes or approves decisions reserved to the Project Owner, including decisions that affect approved objectives, scope, deliverables, schedule baseline, resources, governance or acceptance criteria.
+Project Analyst — Njoku Okechukwu | Identifies decisions requiring a record; prepares entries; records rationale, alternatives and evidence; maintains links to risks and assumptions; checks completeness; and submits matters requiring approval.
+Technical Reviewer | Onyechere Ifeanyichukwu. Independently reviews technical decisions or decision records assigned to the reviewer. The reviewer does not replace the Project Owner's approval authority.
+
+--- TABLE ---
+Authority category | Rule
+Project Owner approval required | Any decision that changes or may change approved objectives, scope, deliverables, success or acceptance criteria, schedule baseline, material resource commitments, governance arrangements, or an approved project methodology.
+Analyst may decide and record | Routine analytical and implementation choices within the approved charter, scope, methodology and delegated responsibilities, provided they do not create a material change to an approved baseline.
+Technical review | Technical review may be required for decisions with material technical implications. A technical review is distinct from Project Owner approval. The Technical Reviewer appointment is currently pending.
+
+--- TABLE ---
+Field | Requirement
+decision_id | Unique identifier in the form DEC-001, DEC-002 and so on.
+date_recorded | Date the entry was added to the register, in YYYY-MM-DD format.
+decision_date | Date the decision was actually made. Leave blank if not established; do not estimate.
+decision_title | Short, descriptive title.
+decision_statement | Clear statement of what was decided, using unambiguous wording.
+context_and_rationale | Reason for the decision and the relevant context.
+alternatives_considered | Material alternatives considered, or a clear statement if none were documented.
+decision_maker | Person or role that made the decision.
+approved_by | Approver, where approval is required; otherwise leave blank or use the controlled convention adopted for the register.
+status | Current decision approval status, using the controlled values in Section 8.
+implementation_status | Implementation state of the decision, using the controlled values in Section 9. This is separate from the decision approval status.
+impact | Effect on project objectives, scope, schedule, resources, methods, deliverables or controls.
+related_risk_ids | Related risk IDs, separated by semicolons where multiple.
+related_assumption_ids | Related assumption IDs, separated by semicolons where multiple.
+evidence_reference | Reference to the approval, meeting record, project document, test or other supporting evidence.
+
+--- TABLE ---
+Status | Definition
+Proposed | A decision has been raised but has not yet been made.
+Pending Approval | A decision has been made or recommended but requires formal approval before it takes effect.
+Approved | The authorised decision-maker or approver has approved the decision.
+Rejected | The proposal was considered and rejected by the authorised decision-maker.
+Superseded | A later approved decision replaces this decision. Retain the old record and link or reference the replacement.
+Withdrawn | The proposal was withdrawn before approval or implementation.
+Implementation status | Definition
+Pending | The decision is approved, but implementation has not started or the required action remains outstanding.
+In progress | Implementation has started but is not complete.
+Implemented | The decision has been put into effect and implementation has been verified with identifiable evidence.
+In effect | The decision establishes an ongoing rule, constraint or condition governing project activities; no separate one-time implementation action is pending.
+Blocked | Implementation cannot proceed because of an identified obstacle. Record the obstacle and its owner or resolution action in the relevant project record.
+Not applicable | No separate implementation activity is required for the decision.
+
+--- TABLE ---
+Approval authority | Njoku Okechukwu
+Approval decision | Approved
+Approval date | 2026-12-07
+
+=====================================================================================
+DOCUMENT: One_Week_Project_Plan_and_Milestone_Tracker_v1.0.docx
+=====================================================================================
+
+--- HEADINGS AND DOCUMENT CONTROL ---
+Document control
+1. Planning basis
+The target duration is one working week, interpreted as five working days. This is an accelerated delivery target, not permission to bypass stage gates, quality checks or approval requirements. The schedule depends on timely dataset access, decisions and reviews. If a dependency is delayed, the impact must be recorded and the schedule revised rather than treating incomplete work as complete.
+2. One-week work schedule
+3. Milestone tracker
+4. Dependencies and controls
+The Project Owner retains approval authority. Record approval decisions and material changes.
+5. Risks to the one-week target
+6. Progress and change control
+Update milestone status at the end of each working day using: Not started, In progress, Blocked, In review or Complete. A milestone is Complete only when its evidence exists and required review or approval is recorded. Changes to scope, deliverables or target dates require a dated change record and Project Owner approval.
+7. Review and approval
+This document is Version 1.0 — Approved. The Project Owner and Approval Authority approved the one-week project plan on 5 December 2026.
+
+--- TABLE ---
+Field | Value
+Version / status | 1.0 — Approved
+Planning horizon | One working week (five working days)
+Prepared by | Njoku Okechukwu — Project Analyst
+Project identifier | OR-BPCA-001 (provisional; confirm in project register)
+Baseline | Approved Project Charter v1.0, 4 December 2026
+Approval authority | Njoku Okechukwu — Project Owner and Approval Authority
+Start date | To be confirmed
+Target completion | End of the fifth working day after the approved start date
+
+--- TABLE ---
+Day | Focus | Key activities | Expected outputs / checkpoint
+Day 1 | Initiation and business understanding | Confirm initiation records; review stakeholder, scope and deliverable records; plan the work; define business context, analytical questions, candidate KPIs and data requirements. | Initiation package and business requirements drafted/reviewed.
+Day 2 | Data acquisition and understanding | Acquire and preserve the dataset; record provenance; inspect fields, types, coverage and granularity; profile data; assess question feasibility. | Acquisition record, data inventory, data dictionary, profiling and feasibility evidence.
+Day 3 | Data quality and preparation | Define and apply quality checks; log issues; document treatment decisions; prepare analysis data; run post-preparation checks. | Quality rules, issue log, treatment record, reproducible preparation and validation evidence.
+Day 4 | Analysis and evaluation | Conduct exploratory and diagnostic analysis; perform focused analysis only where supported; validate calculations and document limitations. | Reproducible analytical outputs, tables, figures, findings and validation records.
+Day 5 | Reporting, handover and close-out | Prepare business and technical reports; check conclusions against evidence; verify reproducibility and repository instructions; document outstanding issues. | Reports, visualisations, technical instructions, reproducibility evidence and close-out record.
+
+--- TABLE ---
+Milestone | Target | Completion evidence | Owner | Status
+M1 — Initiation baseline | Day 1 | Charter, stakeholder/RACI, scope and deliverable baseline; initial governance records. | Project Owner | Started
+M2 — Business requirements | Day 1 | Business context, analytical questions, KPI definitions and data requirements. | Analyst; Owner approves | Not started
+M3 — Data understanding | Day 2 | Source/provenance, inventory, dictionary, profiling and feasibility evidence. | Project Analyst | Not started
+M4 — Prepared data validated | Day 3 | Quality rules, issue log, treatment decisions and post-preparation checks. | Project Analyst | Not started
+M5 — Analysis evaluated | Day 4 | Analytical outputs, calculation checks, findings and limitations. | Analyst; reviewer when appointed | Not started
+M6 — Handover and close-out | Day 5 | Reports, technical instructions, reproducibility evidence and close-out record. | Project Owner | Not started
+
+--- TABLE ---
+Risk | Level | Response
+Dataset access/download issue | High | Verify access early on Day 2; record provenance and escalate blockers.
+Unexpected data quality/schema issues | High | Prioritise issues affecting approved questions; document unresolved issues and impact.
+Scope expansion | High | Apply the approved scope baseline and change control; defer non-essential additions.
+Delayed review or approval | Medium | Arrange review checkpoints early and maintain a decision log.
+Insufficient time for reporting/reproducibility | Medium | Create outputs as work progresses; protect Day 5 for validation, reporting and handover.
+
+--- TABLE ---
+Role | Name | Decision | Date
+Prepared by — Project Analyst | Njoku Okechukwu | Prepared | 5 December 2026
+Technical Reviewer | To be appointed | Pending appointment and review | 
+Project Owner / Approval Authority | Njoku Okechukwu | Approved | 5 December 2026
+
+=====================================================================================
+DOCUMENT: Project_Charter_v1.0.docx
+=====================================================================================
+
+--- HEADINGS AND DOCUMENT CONTROL ---
+Version 1.0  |  4 December 2026
+Document Control
+Document status note: This is a working charter draft prepared from the Guided Project Charter Workbook. It becomes an approved baseline only after the designated approval authority reviews and records approval.
+1. Project Identification
+2. Project Background
+3. Business Problem
+4. Project Aim
+5. Specific Objectives
+6. Project Scope
+6.1 Included business areas
+6.2 Included project activities
+6.3 Planned analyses subject to feasibility
+7. Scope Exclusions
+8. Stakeholders and Intended Users
+9. Expected Deliverables
+10. Project Success and Acceptance Criteria
+The project charter and required initiation records are completed, reviewed and have a recorded approval outcome.
+The dataset source, acquisition method, version/copy used and relevant provenance information are documented.
+11. Assumptions, Constraints and Items to Verify
+11.1 Planning assumptions
+11.2 Known project constraints
+11.3 Items requiring verification during Data Understanding
+Exact dataset file, version/copy, number of records, fields and data types.
+12. Governance, Change Control and Approval
+The project will follow the repository's documented industrial analytics workflow and stage approval gates. Work products, decisions, issues, assumptions and changes will be recorded in the appropriate project documentation and registers. Material changes to scope, analytical commitments, acceptance criteria or deliverables must be documented, assessed for impact and approved by the designated project authority before they are treated as part of the baseline.
+The project analyst is responsible for preparing and maintaining this charter. Njoku Okechukwu is designated as the Project Owner and Approval Authority for this learning and demonstration project. Technical review may be supported by ChatGPT, but such assistance is advisory and does not constitute independent organisational approval. Any additional technical reviewer may be appointed and recorded later.
+12.1 Approval record
+Approval status: Approved. The Project Owner has approved this charter as the project baseline on 4 December 2026. Subsequent material changes must follow documented change control.
+13. Immediate Next Step
+Review this draft for completeness and consistency, resolve the items marked for confirmation, and obtain formal approval. Following charter approval, proceed to Sub-workflow 1.2 — Stakeholder and Responsibility Mapping, as specified in the Guided Project Charter Workbook.
+Appendix A — Charter Baseline and Interpretation Notes
+The project may refine analytical questions after Data Understanding, but changes that materially affect scope or deliverables require documented approval.
+
+--- TABLE ---
+Document title | Project Charter — Online Retail Business Performance and Customer Analytics
+Project identifier | OR-BPCA-001 (provisional; confirm in project register)
+Document version | 1.0
+Document status | Approved
+Prepared by | Njoku Okechukwu — Data Analyst
+Business organisation | Simulated online retail organisation (learning and demonstration scenario)
+Intended data source | UCI Online Retail dataset
+Technical review | ChatGPT-assisted review (advisory; not a formal appointment or approval)
+Approval authority | Njoku Okechukwu — Project Owner and Approval Authority
+Date | 4 December 2026
+Repository location | 01_Project_Initiation/documentation/Project_Charter_v1.0.docx
+
+--- TABLE ---
+Role | Project responsibility / interest | Status
+Business sponsor / management | Represents the business questions, intended decisions and business context. | Simulated scenario role; individual not designated
+Data provider / source custodian | Provides the public dataset and source documentation. | UCI Machine Learning Repository / dataset source
+Project analyst | Plans and performs the analytics work, maintains project records and prepares deliverables. | Njoku Okechukwu
+Technical reviewer | Reviews methods, code, data treatment, calculations and technical quality. | To be formally designated; ChatGPT-assisted review is advisory
+Project owner / approval authority | Accepts the charter and approves material project-baseline changes. | To be confirmed
+Intended report users | Simulated management and business decision-makers who would use the findings. | Simulated scenario roles
+
+--- TABLE ---
+ID | Deliverable
+D01 | Approved project charter and project initiation records.
+D02 | Business understanding documentation, analytical questions, KPI definitions and requirements traceability.
+D03 | Dataset source record, acquisition evidence, data inventory, data dictionary and profiling outputs.
+D04 | Data-quality rules, quality assessment results, issue log, treatment decisions and preparation documentation.
+D05 | Reproducible analysis notebooks, scripts and documented analytical tables/visualisations.
+D06 | Evaluation and validation records, including checks of key calculations and documented limitations.
+D07 | Business-facing analytical report and supporting visualisations; presentation materials where appropriate.
+D08 | Technical documentation, environment/setup instructions, reproducibility evidence and handover/close-out records.
+
+--- TABLE ---
+Approval role | Name | Decision / comments | Date
+Prepared by — Data Analyst | Njoku Okechukwu | Prepared | 4 December 2026
+Technical review | Onyechere  Ifeanyichukkwu | Advisory review completed; not a formal approval | 4 December 2026
+Project Owner / Approval Authority | Njoku Okechukwu | APPROVED — Project Charter v1.0 | 4 December 2026
+
+=====================================================================================
+DOCUMENT: Risk_Assessment_Methodology_v1.0.docx
+=====================================================================================
+
+--- HEADINGS AND DOCUMENT CONTROL ---
+1. Purpose
+2. Scope
+3. Risk assessment principles
+4. Likelihood scale
+5. Impact scale
+6. Risk scoring and classification
+7. 5 × 5 risk matrix
+8. Inherent and residual risk
+9. Treatment and monitoring
+10. Minimum risk register fields
+11. Reproducibility and record control
+Apply the scoring definitions and classification thresholds in this version without undocumented changes.
+12. Roles and approval
+This methodology was approved by the Project Owner / Approval Authority on 6 December 2026. Changes to scales, thresholds or governance responsibilities require review and approval before implementation.
+13. Revision history
+
+--- TABLE ---
+Document control | Value
+Document ID | OR-BPCA-RSK-MTH-001
+Version | 1.0
+Status | Approved
+Approval date | 6 December 2026
+Project Owner / Approval Authority | Njoku Okechukwu
+
+--- TABLE ---
+Score | Classification | Definition
+1 | Rare | Unlikely to occur.
+2 | Unlikely | Could occur, but is not expected.
+3 | Possible | May occur under normal circumstances.
+4 | Likely | Expected to occur in some circumstances.
+5 | Almost Certain | Expected to occur frequently or imminently.
+
+--- TABLE ---
+Score | Classification | Definition
+1 | Insignificant | Negligible effect on project delivery.
+2 | Minor | Small disruption, easily corrected.
+3 | Moderate | Noticeable effect requiring corrective action.
+4 | Major | Significant effect on project objectives or deliverables.
+5 | Severe | Could prevent achievement of major project objectives.
+
+--- TABLE ---
+Score | Classification | Required response
+1–4 | Low | Monitor the risk and retain the assessment rationale.
+5–9 | Moderate | Plan appropriate mitigation and monitor progress.
+10–16 | High | Prioritise mitigation and monitor closely.
+17–25 | Critical | Escalate for immediate management attention and response.
+
+--- TABLE ---
+L \ I | 1 | 2 | 3 | 4 | 5
+5 | 5 – Moderate | 10 – High | 15 – High | 20 – Critical | 25 – Critical
+4 | 4 – Low | 8 – Moderate | 12 – High | 16 – High | 20 – Critical
+3 | 3 – Low | 6 – Moderate | 9 – Moderate | 12 – High | 15 – High
+2 | 2 – Low | 4 – Low | 6 – Moderate | 8 – Moderate | 10 – High
+1 | 1 – Low | 2 – Low | 3 – Low | 4 – Low | 5 – Moderate
+
+--- TABLE ---
+Field | Requirement
+Risk ID | Unique identifier, e.g. RSK-001; never reuse an identifier.
+Date raised | Date first recorded, ISO 8601 format YYYY-MM-DD.
+Category | Value from the project's controlled category list.
+Risk statement | Cause, uncertain event and potential consequence.
+Evidence and rationale | Basis for the risk and likelihood/impact ratings.
+Inherent ratings | Likelihood, impact, calculated score and classification before treatment.
+Treatment | Approach, actions, owner, target date and status.
+Residual ratings | Likelihood, impact, calculated score and classification after implemented controls.
+Review history | Latest review date and traceable record of material changes.
+
+--- TABLE ---
+Role | Responsibility
+Project Owner / Approval Authority | Approves this methodology and material changes to the risk-control approach.
+Analyst | Maintains the register, applies scoring, records evidence and validates entries.
+Risk Owner | Monitors assigned risks and coordinates treatment actions.
+Technical Reviewer | Provides independent technical review where appointed; appointment is pending.
+
+--- TABLE ---
+Version | Date | Description | Status
+1.0 | 2026-12-06 | Initial approved risk assessment methodology. | Approved
+
+=====================================================================================
+DOCUMENT: Scope_Statement_and_Deliverable_Register_v1.0.docx
+=====================================================================================
+
+--- HEADINGS AND DOCUMENT CONTROL ---
+1. Purpose
+2. Scope Statement
+2.1 Project scope summary
+2.2 Included business areas
+2.3 Included project activities
+2.4 Conditional analytical activities
+2.5 Explicit exclusions
+2.6 Scope boundaries and constraints
+The actual dataset file/version, fields, record count, date range, geographic coverage, analytical population and units of analysis must be established during Data Understanding.
+Any material change to scope, analytical commitments, acceptance criteria or deliverables must be documented, impact-assessed and approved by the Project Owner before becoming part of the baseline.
+3. Deliverable Register
+4. Roles and accountability
+The Project Analyst prepares and maintains the deliverables and supporting evidence. The Project Owner and Approval Authority accepts the scope baseline and approves material changes. The Technical Reviewer role remains unappointed; the appointment details are to be completed when a reviewer is selected. ChatGPT-assisted support is advisory only and is not an independent reviewer or approval authority. Business sponsor and report-user roles remain simulated scenario roles.
+5. Review and approval
+This document is Version 1.0 — Approved. The Project Owner and Approval Authority approved the scope statement and deliverable register on 5 December 2026. Changes to the approved baseline must follow the project's documented change-control process.
+6. Related baseline documents
+Stakeholder_Register_and_RACI_v0.1.docx — stakeholder and responsibility mapping; approval status to be confirmed.
+
+--- TABLE ---
+Document version | 1.0
+Document status | Approved
+Prepared by | Njoku Okechukwu — Project Analyst
+Project identifier | OR-BPCA-001 (provisional; confirm in project register)
+Baseline reference | Approved Project Charter v1.0, 4 December 2026
+Prepared date | 4 December 2026
+Approval authority | Njoku Okechukwu — Project Owner and Approval Authority
+Repository location | 01_Project_Initiation/documentation/
+
+--- TABLE ---
+ID | Deliverable / expected artefacts | Primary repository location | Acceptance evidence
+D01 | Project initiation package: approved project charter; stakeholder register and RACI; scope statement and deliverable register; project plan/milestone tracker; initial risk, assumption and decision records. | 01_Project_Initiation/documentation/ and 01_Project_Initiation/registers/ | Required initiation records are present, versioned, internally consistent and have recorded review/approval outcomes.
+D02 | Business understanding package: business context and problem documentation; approved analytical question register; objective/hypothesis register where applicable; KPI dictionary; business-to-data requirements matrix; prioritised analysis backlog and feasibility notes. | 02_Business_Understanding/documentation/ and 02_Business_Understanding/registers/ | Business questions and KPIs are defined, prioritised, mapped to required data and marked where feasibility is conditional or unsupported.
+D03 | Data acquisition and understanding package: dataset source/provenance record; acquisition evidence; data inventory; data dictionary; structural inspection and profiling outputs. | 03_Data_Acquisition_and_Understanding/documentation/, notebooks/ and registers/ | The exact dataset copy used, source, acquisition method, fields, types, coverage and profiling evidence are documented.
+D04 | Data quality and preparation package: quality rules; assessment results; quality issue log; treatment decisions; preparation documentation; prepared dataset(s); post-preparation validation evidence. | 04_Data_Quality_and_Preparation/documentation/, notebooks/ and registers/; data/processed/ as applicable | Issues and rules are traceable; treatment decisions are justified; transformations are reproducible; post-preparation checks are recorded.
+D05 | Analysis package: reproducible notebooks/scripts; analytical tables; figures and visualisations; documented measures and findings. | 05_Exploratory_and_Diagnostic_Analysis/ and 06_Advanced_and_Focused_Analysis/; outputs/tables/ and outputs/figures/ | Each output addresses an approved question, is reproducible and can be traced to source data, transformations and calculations.
+D06 | Evaluation and validation package: validation plan or checklist; calculation/reconciliation checks; review comments; limitations and unresolved-issue records; validation results. | 07_Evaluation_and_Validation/documentation/, notebooks/ and validation_results/ | Key calculations have appropriate documented checks; limitations and unresolved issues are visible; review outcomes are recorded.
+D07 | Business communication package: executive summary; business/management report; supporting visualisations; presentation materials where appropriate. | 08_Reporting_and_Communication/reports/, visualisations/ and presentations/ | Reports answer the approved questions, distinguish evidence from interpretation, label visuals correctly and disclose limitations.
+D08 | Technical and handover package: technical documentation; environment/setup and execution instructions; dependency specification; reproducibility evidence; known limitations; handover and close-out record. | 09_Deployment_Handover_and_Closeout/documentation/; repository root README and requirements files | A reviewer can understand the project structure and reproduce key outputs using the documented environment and available source data; close-out records are complete.
+
+--- TABLE ---
+Role | Name | Decision / comments | Date
+Prepared by — Project Analyst | Njoku Okechukwu | Prepared | 4 December 2026
+Technical Reviewer | To be appointed | Pending appointment and review | 
+Project Owner / Approval Authority | Njoku Okechukwu | Approved | 5 December 2026
+
+=====================================================================================
+DOCUMENT: Stakeholder_Register_and_RACI_v1.0.docx
+=====================================================================================
+
+--- HEADINGS AND DOCUMENT CONTROL ---
+Sub-workflow 1.2  |  Version 0.1  |  Draft for review
+1. Purpose
+This document identifies the project stakeholders and intended users, records their roles and responsibilities, and establishes a preliminary responsibility and communication structure. It is prepared under Sub-workflow 1.2 of the project's Stage and Subworkflow Manual.
+2. Stakeholder Register
+3. Human Technical Reviewer Appointment Details
+4. Responsibility Matrix (RACI)
+R = Responsible for performing the work; A = Accountable for the outcome or approval; C = Consulted; I = Informed. The matrix is a proposed allocation for this project and should be reviewed when the human technical reviewer is appointed.
+Note: The Project Owner and Project Analyst are currently the same person. The technical reviewer is shown as Consulted in the proposed matrix, but this responsibility is not active until a human reviewer has been appointed. Formal approval remains with the Project Owner.
+5. Communication and Review Arrangements
+6. Review and Approval
+7. Repository Location
+The stakeholder register and responsibility matrix are controlled project records. Once reviewed and approved, the version and approval status should be updated and the repository README or project index can link to the approved record.
+
+--- TABLE ---
+Stakeholder / role | Name / organisation | Interest and responsibilities | Status
+Project Owner / Approval Authority | Njoku Okechukwu — Project Owner and Approval Authority | Owns project direction; approves the charter, material baseline changes and project stage gates; resolves escalated project issues. | Identified
+Project Analyst | Njoku Okechukwu | Plans and performs project work; acquires and assesses data; maintains documentation and registers; performs analysis; prepares reports and deliverables. | Identified
+Business Sponsor / Decision-maker | Simulated role — individual not applicable | Represents the business need, intended decisions and business context in the simulated online retail scenario. | Simulated
+Business Management / Report Users | Simulated role(s) — individual(s) not applicable | Intended audience for business findings and recommendations; considers how evidence may inform business decisions. | Simulated
+Data Provider / Source | UCI Machine Learning Repository | Provides access to the selected public dataset and associated source documentation. This role does not imply ownership of the simulated business. | Identified
+Technical Reviewer | Onyechere Ifeanyichukwu | Reviews analytical methods, data treatment, code, calculations, validation evidence and technical deliverables; raises review comments and recommendations. | To be appointed
+Advisory Support | ChatGPT | Provides advisory assistance with technical explanations, documentation drafting and review. Does not hold formal approval authority or replace the appointed human reviewer. | Advisory support
+
+--- TABLE ---
+Reviewer full name | ________________________________________________
+Position / professional role | ________________________________________________
+Organisation / affiliation | ________________________________________________
+Email / contact | ________________________________________________
+Date appointed | ________________________________________________
+Review scope / areas of expertise | ________________________________________________
+Appointed by | Njoku Okechukwu — Project Owner
+Reviewer acceptance / confirmation | ________________________________________________
+
+--- TABLE ---
+Activity / decision | Project Owner | Project Analyst | Business Sponsor | Technical Reviewer
+Approve project charter | A | R | C | C
+Define business context and requirements | A | R | C | C
+Acquire and document dataset | A | R | I | C
+Assess data quality and approve treatment approach | A | R | I | C
+Perform exploratory and focused analysis | A | R | I | C
+Review analytical methods and calculations | A | R | I | C
+Validate analytical outputs | A | R | I | C
+Prepare business and technical reports | A | R | C | C
+Review final deliverables | A | R | C | C
+Approve material project changes / stage gates | A | R | C | C
+
+--- TABLE ---
+Communication subject | Proposed route / record
+Project direction, scope or baseline changes | Project Analyst raises the matter to the Project Owner; decision is recorded in the decision/change record.
+Technical review | Project Analyst submits relevant artefacts to the appointed Technical Reviewer; comments and dispositions are recorded.
+Business context and interpretation | Business questions and scenario assumptions are documented; simulated sponsor input must be labelled as simulated.
+Stage-gate approval | Project Analyst presents required outputs and evidence to the Project Owner; approval or revision decision is recorded.
+Project status and issues | Material risks, assumptions, issues and decisions are maintained in the relevant project registers.
+
+--- TABLE ---
+Role | Name | Decision | Date
+Prepared by — Project Analyst | Njoku Okechukwu | Prepared | 4 December 2026
+Reviewed by — Human Technical Reviewer | To be appointed | Pending appointment | ________________
+Approved by — Project Owner | Njoku Okechukwu | Pending approval of this register | ________________
+
+=====================================================================================
+DOCUMENT: Stakeholder_Register_and_RACI_v1.1.docx
+=====================================================================================
+
+--- HEADINGS AND DOCUMENT CONTROL ---
+Sub-workflow 1.2  |  Version 1.1  |  Revision for review
+1. Purpose
+This document identifies the project stakeholders and intended users, records their roles and responsibilities, and establishes a preliminary responsibility and communication structure. It is prepared under Sub-workflow 1.2 of the project's Stage and Subworkflow Manual.
+2. Stakeholder Register
+3. Technical Reviewer Appointment Details
+4. Responsibility Matrix (RACI)
+R = Responsible for performing the work; A = Accountable for the outcome or approval; C = Consulted; I = Informed. The Technical Reviewer is appointed and is consulted on the activities shown. Independent technical review comments and their dispositions should be recorded as review evidence.
+Note: The Project Owner and Project Analyst are currently the same person. The Technical Reviewer is appointed and is shown as Consulted in this RACI matrix. The reviewer provides independent technical review and recommendations; formal approval remains with the Project Owner.
+5. Communication and Review Arrangements
+6. Review and Approval
+This Version 1.1 revision records the appointment of the Technical Reviewer and updates the related stakeholder, responsibility and communication information. The Project Owner approved this revision on 8 December 2026. The independent Technical Reviewer review remains pending and must be recorded when completed. The previously approved Version 1.0 is retained as the historical baseline.
+7. Repository Location
+This register and responsibility matrix are controlled project records. Once Version 1.1 has completed review and approval, update the repository index to identify it as the current version while retaining Version 1.0 as the historical baseline.
+
+--- TABLE ---
+Stakeholder / role | Name / organisation | Interest and responsibilities | Status
+Project Owner / Approval Authority | Njoku Okechukwu — Project Owner and Approval Authority | Owns project direction; approves the charter, material baseline changes and project stage gates; resolves escalated project issues. | Identified
+Project Analyst | Njoku Okechukwu | Plans and performs project work; acquires and assesses data; maintains documentation and registers; performs analysis; prepares reports and deliverables. | Identified
+Business Sponsor / Decision-maker | Simulated role — individual not applicable | Represents the business need, intended decisions and business context in the simulated online retail scenario. | Simulated
+Business Management / Report Users | Simulated role(s) — individual(s) not applicable | Intended audience for business findings and recommendations; considers how evidence may inform business decisions. | Simulated
+Data Provider / Source | UCI Machine Learning Repository | Provides access to the selected public dataset and associated source documentation. This role does not imply ownership of the simulated business. | Identified
+Technical Reviewer | Onyechere Ifeanyichukwu | Provides independent review of analytical methods, data treatment, code, calculations, validation evidence and technical deliverables; raises review comments and recommendations. | Appointed
+Advisory Support | ChatGPT | Provides advisory assistance with technical explanations, documentation drafting and review. Does not hold formal approval authority or replace the appointed human reviewer. | Advisory support
+
+--- TABLE ---
+Reviewer full name | Onyechere Ifeanyichukwu
+Position / professional role | ________________________________________________
+Organisation / affiliation | ________________________________________________
+Email / contact | ________________________________________________
+Date appointed | ________________________________________________
+Review scope / areas of expertise | ________________________________________________
+Appointed by | Njoku Okechukwu — Project Owner
+Reviewer acceptance / confirmation | ________________________________________________
+
+--- TABLE ---
+Activity / decision | Project Owner | Project Analyst | Business Sponsor | Technical Reviewer
+Approve project charter | A | R | C | C
+Define business context and requirements | A | R | C | C
+Acquire and document dataset | A | R | I | C
+Assess data quality and approve treatment approach | A | R | I | C
+Perform exploratory and focused analysis | A | R | I | C
+Review analytical methods and calculations | A | R | I | C
+Validate analytical outputs | A | R | I | C
+Prepare business and technical reports | A | R | C | C
+Review final deliverables | A | R | C | C
+Approve material project changes / stage gates | A | R | C | C
+
+--- TABLE ---
+Communication subject | Proposed route / record
+Project direction, scope or baseline changes | Project Analyst raises the matter to the Project Owner; decision is recorded in the decision/change record.
+Technical review | Project Analyst submits relevant artefacts to the appointed Technical Reviewer; comments and dispositions are recorded.
+Business context and interpretation | Business questions and scenario assumptions are documented; simulated sponsor input must be labelled as simulated.
+Stage-gate approval | Project Analyst presents required outputs and evidence to the Project Owner; approval or revision decision is recorded.
+Project status and issues | Material risks, assumptions, issues and decisions are maintained in the relevant project registers.
+
+--- TABLE ---
+Role | Name | Decision | Date
+Prepared by — Project Analyst | Njoku Okechukwu | Prepared | 4 December 2026
+Reviewed by — Technical Reviewer | Onyechere Ifeanyichukwu | Review pending | ________________
+Approved by — Project Owner | Njoku Okechukwu | Approved by Project Owner | 8 December 2026
